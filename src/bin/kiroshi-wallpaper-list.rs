@@ -130,7 +130,7 @@ fn main() -> io::Result<()> {
         if !target.is_file() && !make_thumbnail(&dir, &target) {
             return Err(io::Error::other("thumbnail generation failed"));
         }
-        println!("{}", kiroshi_calc::quote_json(&target.to_string_lossy()));
+        println!("{}", revelation_wallpapers::quote_json(&target.to_string_lossy()));
         return Ok(());
     }
     let mut output = io::stdout().lock();
@@ -165,7 +165,7 @@ fn main() -> io::Result<()> {
             let encoded = files
                 .iter()
                 .filter_map(|(_, path)| path.to_str())
-                .map(kiroshi_calc::quote_json)
+                .map(revelation_wallpapers::quote_json)
                 .collect::<Vec<_>>()
                 .join(",");
             if let Some(cache) = &cache {
@@ -182,11 +182,11 @@ fn main() -> io::Result<()> {
                             }
                         }
                     }
-                    let key = kiroshi_calc::quote_json(&path.to_string_lossy());
+                    let key = revelation_wallpapers::quote_json(&path.to_string_lossy());
                     if target.is_file() {
                         ready.push(format!(
                             "{key}:{}",
-                            kiroshi_calc::quote_json(&target.to_string_lossy())
+                            revelation_wallpapers::quote_json(&target.to_string_lossy())
                         ));
                     } else if eager {
                         pending.push((key, path, target));
@@ -207,7 +207,7 @@ fn main() -> io::Result<()> {
                     writeln!(
                         output,
                         "{{\"key\":{key},\"preview\":{}}}",
-                        kiroshi_calc::quote_json(&preview.to_string_lossy())
+                        revelation_wallpapers::quote_json(&preview.to_string_lossy())
                     )?;
                     output.flush()?;
                 }

@@ -1,5 +1,5 @@
 // pywal owns extraction; all presets use the same sixteen source swatches.
-use kiroshi_calc::quote_json;
+use revelation_wallpapers::quote_json;
 use std::{env, process::Command};
 
 const EXTRACT: &str = r#"

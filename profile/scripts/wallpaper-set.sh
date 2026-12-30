@@ -2,6 +2,10 @@
 # Применить обои и палитру pywal в Mango или Hyprland.
 # usage: wallpaper-set.sh <файл>
 set -euo pipefail
+venv="${XDG_DATA_HOME:-$HOME/.local/share}/revelation-wallpapers/venv"
+if [[ -x "$venv/bin/wal" && -x "$venv/bin/python3" ]]; then
+    export PATH="$venv/bin:$PATH" KIROSHI_PYWAL_PYTHON="$venv/bin/python3"
+fi
 
 wall="${1:-}"
 if [ -z "$wall" ] || [ ! -f "$wall" ]; then

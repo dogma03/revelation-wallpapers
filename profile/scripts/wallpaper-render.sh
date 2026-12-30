@@ -38,8 +38,6 @@ case $effect in
 esac
 if [[ $mode == ascii ]]; then
     renderer="$(dirname "$0")/wallpaper-ascii.py"
-    # The installer puts both scripts together. Also support running from checkout.
-    if [[ ! -f $renderer ]]; then renderer="$(dirname "$0")/../base/scripts/wallpaper-ascii.py"; fi
     options=(--output "$kind" --style "${6:-classic}" --size "${7:-normal}")
     if (( $# > 7 )); then
         [[ $kind == detail && $# == 9 ]] || exit 2

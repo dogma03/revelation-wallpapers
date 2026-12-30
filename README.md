@@ -4,14 +4,28 @@
 
 Для отдельных функций в Arch Linux используются пакеты `python-pillow imagemagick swaybg xorg-xrdb python-pip`.
 
-Это самостоятельный репозиторий модуля для Revelation Control. Скопируй его в каталог с репозиториями под именем `revelation-wallpapers`. После установки Control выполни из корня модуля
+Положи этот Git-репозиторий в общую папку рядом с зависимостями под именем `revelation-wallpapers`. Для чистого профиля после установки Control выполни из корня модуля
 
 ```bash
 ~/.local/bin/revelation install --source "$(dirname "$PWD")" wallpapers
 ~/.local/bin/revelation start
 ```
 
-Менеджер собирает зафиксированную в Git версию. В локальном режиме используется HEAD. Для обновления и удаления доступны `revelation update wallpapers` и `revelation remove wallpapers`. Другие модули могут требовать этот компонент. Список зависимостей показывает `revelation status`.
+Если уже есть цельный профиль, сначала открой «Модули» в Control и перенеси его. В локальном режиме устанавливается HEAD. Для обновления и удаления доступны `revelation update wallpapers` и `revelation remove wallpapers`. Предпросмотр зависимостей и пакетов доступен через `revelation install --plan wallpapers`.
+
+## Подготовка
+
+Положи изображения в `~/Wallpapers`. Если нет совместимого pywal, запусти `./setup.sh`. Это отдельная загрузка pywal16 в пользовательское окружение Python. Скрипт не изменяет системный Python. Для выбора мышью нужен модуль `panels`, для кнопки на панели — `bar`. Случайные обои можно вызвать напрямую.
+
+```bash
+qs -c kiroshi ipc call kiroshi randomWallpaper
+```
+
+Проверки преобразования изображений используют синтетические файлы, Pillow и ImageMagick.
+
+```bash
+python3 -IB -m unittest discover -s tests
+```
 
 ## Устройство модуля
 

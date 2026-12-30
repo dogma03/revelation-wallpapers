@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Apply colors without touching the compositor's wallpaper or re-rendering its filter.
 set -euo pipefail
+venv="${XDG_DATA_HOME:-$HOME/.local/share}/revelation-wallpapers/venv"
+if [[ -x "$venv/bin/wal" && -x "$venv/bin/python3" ]]; then
+    export PATH="$venv/bin:$PATH" KIROSHI_PYWAL_PYTHON="$venv/bin/python3"
+fi
 state="${XDG_STATE_HOME:-$HOME/.local/state}/kiroshi"
 cache="${PYWAL_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/wal}"
 mkdir -p "$state"
