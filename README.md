@@ -37,4 +37,4 @@ python3 -IB -m unittest discover -s tests
 cargo test --offline --locked --all-targets
 ```
 
-Исходная версия выделена из `dogma03/sandy-shell` на коммите `de6e0cf`. Там сохранена история до разделения.
+Исходная версия выделена из [dogma03/Revelation-shell](https://github.com/dogma03/Revelation-shell) на коммите `de6e0cf`. Там сохранена история до разделения.
