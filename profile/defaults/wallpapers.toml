@@ -1,0 +1,12 @@
+# Обои и цветные символы
+rotate = false
+rotate_minutes = 10             # 1–1440 минут
+ascii = false                   # Символы на чёрном фоне
+# classic, block, braille, matrix, eye, glitch, hex, lines, petscii, flow, stars, teletext
+style = "classic"
+size = "normal"                 # fine, normal, large
+transition = false
+# Эти три эффекта используют также модуль widgets
+repel = false
+music = false
+clock = false

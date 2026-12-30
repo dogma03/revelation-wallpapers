@@ -160,7 +160,7 @@ QtObject {
     }
 
     readonly property Timer rotationTimer: Timer {
-        interval: 10 * 60 * 1000
+        interval: WidgetPrefs.numberOption("rotateMinutes", 1, 1440, 10) * 60 * 1000
         repeat: true
         running: WidgetPrefs.rotateWallpaper && !root.changingWallpaper
         onTriggered: root.random()
