@@ -1,0 +1,31 @@
+{
+  "api": 1,
+  "id": "wallpapers",
+  "title": [
+    "Обои и палитры",
+    "Wallpapers and palettes"
+  ],
+  "summary": [
+    "Обои, фильтры, палитры и ASCII. Для меню выбора нужны панели.",
+    "Wallpapers, filters, palettes and ASCII. Add Panels for the picker."
+  ],
+  "requires": [
+    "core"
+  ],
+  "entry": "WallpaperModule",
+  "binaries": [
+    "kiroshi-palette",
+    "kiroshi-wallpaper-list"
+  ],
+  "shared": [
+    "WallpaperPreview.qml"
+  ],
+  "copies": {},
+  "packages": [
+    "python-pillow",
+    "imagemagick",
+    "swaybg",
+    "xorg-xrdb",
+    "python-pip"
+  ]
+}
